@@ -72,24 +72,24 @@ const CreateTicket = () => {
   };
 
   return (
-    <div className="flex min-h-screen bg-slate-900">
+    <div className="flex min-h-screen bg-gray-50 dark:bg-slate-900">
       <Sidebar />
       <div className="flex-1 p-8">
         <div className="max-w-4xl mx-auto">
           {/* Header */}
           <div className="mb-8">
-            <h1 className="text-3xl font-bold text-white mb-2">Create New Ticket</h1>
-            <p className="text-gray-400">Fill in the details to create a new support ticket</p>
+            <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">Create New Ticket</h1>
+            <p className="text-gray-600 dark:text-gray-400">Fill in the details to create a new support ticket</p>
           </div>
 
           {/* Form */}
-          <form onSubmit={handleSubmit} className="bg-slate-800 border border-slate-700 rounded-xl p-8">
+          <form onSubmit={handleSubmit} className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl p-8 shadow-sm dark:shadow-none">
             {/* Customer Information */}
             <div className="mb-8">
-              <h2 className="text-xl font-semibold text-white mb-6">Customer Information</h2>
+              <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-6">Customer Information</h2>
               <div className="grid grid-cols-2 gap-6">
                 <div>
-                  <label htmlFor="customerName" className="block text-gray-300 text-sm font-medium mb-2">
+                  <label htmlFor="customerName" className="block text-gray-700 dark:text-gray-300 text-sm font-medium mb-2">
                     Customer Name
                   </label>
                   <input
@@ -100,11 +100,11 @@ const CreateTicket = () => {
                     onChange={handleChange}
                     placeholder="Enter customer's full name"
                     required
-                    className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    className="w-full bg-gray-50 dark:bg-slate-900 border border-gray-300 dark:border-slate-700 rounded-lg px-4 py-3 text-slate-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-600"
                   />
                 </div>
                 <div>
-                  <label htmlFor="customerEmail" className="block text-gray-300 text-sm font-medium mb-2">
+                  <label htmlFor="customerEmail" className="block text-gray-700 dark:text-gray-300 text-sm font-medium mb-2">
                     Customer Email
                   </label>
                   <input
@@ -115,7 +115,7 @@ const CreateTicket = () => {
                     onChange={handleChange}
                     placeholder="Enter customer's email address"
                     required
-                    className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    className="w-full bg-gray-50 dark:bg-slate-900 border border-gray-300 dark:border-slate-700 rounded-lg px-4 py-3 text-slate-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-600"
                   />
                 </div>
               </div>
@@ -123,10 +123,10 @@ const CreateTicket = () => {
 
             {/* Ticket Details */}
             <div className="mb-8">
-              <h2 className="text-xl font-semibold text-white mb-6">Ticket Details</h2>
+              <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-6">Ticket Details</h2>
               <div className="grid grid-cols-2 gap-6 mb-6">
                 <div>
-                  <label htmlFor="issueType" className="block text-gray-300 text-sm font-medium mb-2">
+                  <label htmlFor="issueType" className="block text-gray-700 dark:text-gray-300 text-sm font-medium mb-2">
                     Issue Type
                   </label>
                   <select
@@ -135,7 +135,7 @@ const CreateTicket = () => {
                     value={formData.issueType}
                     onChange={handleChange}
                     required
-                    className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    className="w-full bg-gray-50 dark:bg-slate-900 border border-gray-300 dark:border-slate-700 rounded-lg px-4 py-3 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-600"
                   >
                     <option value="">Select issue type</option>
                     <option value="Technical">Technical Issue</option>
@@ -147,7 +147,7 @@ const CreateTicket = () => {
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="priorityLevel" className="block text-gray-300 text-sm font-medium mb-2">
+                  <label htmlFor="priorityLevel" className="block text-gray-700 dark:text-gray-300 text-sm font-medium mb-2">
                     Priority Level
                   </label>
                   <select
@@ -156,7 +156,7 @@ const CreateTicket = () => {
                     value={formData.priorityLevel}
                     onChange={handleChange}
                     required
-                    className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    className="w-full bg-gray-50 dark:bg-slate-900 border border-gray-300 dark:border-slate-700 rounded-lg px-4 py-3 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-600"
                   >
                     <option value="">Select priority level</option>
                     <option value="Low">Low</option>
@@ -168,7 +168,7 @@ const CreateTicket = () => {
               </div>
 
               <div>
-                <label htmlFor="issueDescription" className="block text-gray-300 text-sm font-medium mb-2">
+                <label htmlFor="issueDescription" className="block text-gray-700 dark:text-gray-300 text-sm font-medium mb-2">
                   Issue Description
                 </label>
                 <textarea
@@ -179,27 +179,27 @@ const CreateTicket = () => {
                   placeholder="Provide a detailed description of the issue..."
                   rows="6"
                   required
-                  className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-600 resize-none"
+                  className="w-full bg-gray-50 dark:bg-slate-900 border border-gray-300 dark:border-slate-700 rounded-lg px-4 py-3 text-slate-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-600 resize-none"
                 />
               </div>
             </div>
 
             {/* Attachments */}
             <div className="mb-8">
-              <h2 className="text-xl font-semibold text-white mb-6">Attachments</h2>
+              <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-6">Attachments</h2>
               <div
                 onDrop={handleDrop}
                 onDragOver={handleDragOver}
-                className="border-2 border-dashed border-slate-600 rounded-xl p-12 text-center hover:border-blue-600 transition-colors cursor-pointer"
+                className="border-2 border-dashed border-gray-300 dark:border-slate-600 rounded-xl p-12 text-center hover:border-blue-600 transition-colors cursor-pointer bg-gray-50 dark:bg-slate-900"
               >
                 {file ? (
                   <div className="flex items-center justify-center space-x-4">
-                    <div className="flex items-center space-x-2 bg-slate-700 px-4 py-2 rounded-lg">
-                      <span className="text-white text-sm">{file.name}</span>
+                    <div className="flex items-center space-x-2 bg-gray-200 dark:bg-slate-700 px-4 py-2 rounded-lg">
+                      <span className="text-slate-900 dark:text-white text-sm">{file.name}</span>
                       <button
                         type="button"
                         onClick={removeFile}
-                        className="text-gray-400 hover:text-white"
+                        className="text-gray-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white"
                       >
                         <X className="w-4 h-4" />
                       </button>
@@ -207,11 +207,11 @@ const CreateTicket = () => {
                   </div>
                 ) : (
                   <div>
-                    <Upload className="w-12 h-12 text-gray-500 mx-auto mb-4" />
+                    <Upload className="w-12 h-12 text-gray-400 dark:text-gray-500 mx-auto mb-4" />
                     <label htmlFor="fileUpload" className="cursor-pointer">
                       <span className="text-blue-600 hover:text-blue-500">Upload a file</span>
-                      <span className="text-gray-400"> or drag and drop</span>
-                      <p className="text-gray-500 text-sm mt-2">PNG, JPG, PDF up to 10MB</p>
+                      <span className="text-gray-600 dark:text-gray-400"> or drag and drop</span>
+                      <p className="text-gray-500 dark:text-gray-500 text-sm mt-2">PNG, JPG, PDF up to 10MB</p>
                     </label>
                     <input
                       type="file"
@@ -230,7 +230,7 @@ const CreateTicket = () => {
               <button
                 type="button"
                 onClick={handleCancel}
-                className="px-6 py-3 bg-slate-700 text-white rounded-lg hover:bg-slate-600 transition-colors"
+                className="px-6 py-3 bg-gray-200 dark:bg-slate-700 text-slate-900 dark:text-white rounded-lg hover:bg-gray-300 dark:hover:bg-slate-600 transition-colors"
               >
                 Cancel
               </button>

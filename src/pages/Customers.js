@@ -150,17 +150,17 @@ const Customers = () => {
   };
 
   return (
-    <div className="flex min-h-screen bg-slate-900">
+    <div className="flex min-h-screen bg-gray-50 dark:bg-slate-900">
       <Sidebar />
       <div className="flex-1 p-8 overflow-auto">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-4xl font-bold text-white mb-2">Customers</h1>
-            <p className="text-gray-400">Manage and view all your customers in one place</p>
+            <h1 className="text-4xl font-bold text-slate-900 dark:text-white mb-2">Customers</h1>
+            <p className="text-gray-600 dark:text-gray-400">Manage and view all your customers in one place</p>
           </div>
           <div className="flex items-center space-x-4">
-            <button className="flex items-center space-x-2 bg-slate-800 border border-slate-700 hover:border-blue-600 text-white px-4 py-2 rounded-lg transition-colors">
+            <button className="flex items-center space-x-2 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 hover:border-blue-600 text-slate-900 dark:text-white px-4 py-2 rounded-lg transition-colors shadow-sm dark:shadow-none">
               <Download className="w-4 h-4" />
               <span>Export</span>
             </button>
@@ -176,7 +176,7 @@ const Customers = () => {
           {stats.map((stat, index) => {
             const Icon = stat.icon;
             return (
-              <div key={index} className="bg-slate-800 border border-slate-700 rounded-xl p-6">
+              <div key={index} className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl p-6 shadow-sm dark:shadow-none">
                 <div className="flex items-center justify-between mb-4">
                   <div className={`p-3 rounded-lg ${
                     stat.color === 'blue' ? 'bg-blue-600' :
@@ -187,8 +187,8 @@ const Customers = () => {
                     <Icon className="w-5 h-5 text-white" />
                   </div>
                 </div>
-                <p className="text-gray-400 text-sm mb-1">{stat.label}</p>
-                <p className="text-3xl font-bold text-white">{stat.value}</p>
+                <p className="text-gray-600 dark:text-gray-400 text-sm mb-1">{stat.label}</p>
+                <p className="text-3xl font-bold text-slate-900 dark:text-white">{stat.value}</p>
               </div>
             );
           })}
@@ -203,13 +203,13 @@ const Customers = () => {
               placeholder="Search customers by name or email..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-slate-800 border border-slate-700 rounded-lg pl-10 pr-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg pl-10 pr-4 py-3 text-slate-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-600 shadow-sm dark:shadow-none"
             />
           </div>
           <select
             value={filterStatus}
             onChange={(e) => setFilterStatus(e.target.value)}
-            className="bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-600"
+            className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg px-4 py-3 text-gray-700 dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-600 shadow-sm dark:shadow-none"
           >
             <option value="all">All Status</option>
             <option value="active">Active</option>
@@ -220,7 +220,7 @@ const Customers = () => {
         {/* Customers Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredCustomers.map((customer, index) => (
-            <div key={customer.id} className="bg-slate-800 border border-slate-700 rounded-xl p-6 hover:border-blue-600 transition-all">
+            <div key={customer.id} className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl p-6 hover:border-blue-600 transition-all shadow-sm dark:shadow-none">
               {/* Header */}
               <div className="flex items-start justify-between mb-4">
                 <div className="flex items-center space-x-3">
@@ -228,62 +228,62 @@ const Customers = () => {
                     {customer.avatar}
                   </div>
                   <div>
-                    <h3 className="text-white font-semibold">{customer.name}</h3>
+                    <h3 className="text-slate-900 dark:text-white font-semibold">{customer.name}</h3>
                     <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium border mt-1 ${getStatusColor(customer.status)}`}>
                       {customer.status}
                     </span>
                   </div>
                 </div>
-                <button className="text-gray-400 hover:text-white transition-colors">
+                <button className="text-gray-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white transition-colors">
                   <MoreVertical className="w-5 h-5" />
                 </button>
               </div>
 
               {/* Contact Info */}
-              <div className="space-y-2 mb-4 pb-4 border-b border-slate-700">
+              <div className="space-y-2 mb-4 pb-4 border-b border-gray-200 dark:border-slate-700">
                 <div className="flex items-center space-x-2 text-sm">
                   <Mail className="w-4 h-4 text-gray-400" />
-                  <span className="text-gray-300">{customer.email}</span>
+                  <span className="text-gray-700 dark:text-gray-300">{customer.email}</span>
                 </div>
                 <div className="flex items-center space-x-2 text-sm">
                   <Phone className="w-4 h-4 text-gray-400" />
-                  <span className="text-gray-300">{customer.phone}</span>
+                  <span className="text-gray-700 dark:text-gray-300">{customer.phone}</span>
                 </div>
                 <div className="flex items-center space-x-2 text-sm">
                   <MapPin className="w-4 h-4 text-gray-400" />
-                  <span className="text-gray-300">{customer.location}</span>
+                  <span className="text-gray-700 dark:text-gray-300">{customer.location}</span>
                 </div>
                 <div className="flex items-center space-x-2 text-sm">
                   <Calendar className="w-4 h-4 text-gray-400" />
-                  <span className="text-gray-300">Joined {customer.joinDate}</span>
+                  <span className="text-gray-700 dark:text-gray-300">Joined {customer.joinDate}</span>
                 </div>
               </div>
 
               {/* Stats */}
               <div className="grid grid-cols-2 gap-4 mb-4">
                 <div>
-                  <p className="text-gray-400 text-xs mb-1">Total Tickets</p>
-                  <p className="text-white font-bold text-lg">{customer.totalTickets}</p>
+                  <p className="text-gray-600 dark:text-gray-400 text-xs mb-1">Total Tickets</p>
+                  <p className="text-slate-900 dark:text-white font-bold text-lg">{customer.totalTickets}</p>
                 </div>
                 <div>
-                  <p className="text-gray-400 text-xs mb-1">Open Tickets</p>
+                  <p className="text-gray-600 dark:text-gray-400 text-xs mb-1">Open Tickets</p>
                   <p className="text-blue-500 font-bold text-lg">{customer.openTickets}</p>
                 </div>
                 <div>
-                  <p className="text-gray-400 text-xs mb-1">Resolved</p>
+                  <p className="text-gray-600 dark:text-gray-400 text-xs mb-1">Resolved</p>
                   <p className="text-green-500 font-bold text-lg">{customer.resolvedTickets}</p>
                 </div>
                 <div>
-                  <p className="text-gray-400 text-xs mb-1">Satisfaction</p>
+                  <p className="text-gray-600 dark:text-gray-400 text-xs mb-1">Satisfaction</p>
                   <div className="flex items-center space-x-1">
                     <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
-                    <span className="text-white font-bold text-lg">{customer.satisfaction}</span>
+                    <span className="text-slate-900 dark:text-white font-bold text-lg">{customer.satisfaction}</span>
                   </div>
                 </div>
               </div>
 
               {/* Footer */}
-              <div className="flex items-center justify-between pt-4 border-t border-slate-700">
+              <div className="flex items-center justify-between pt-4 border-t border-gray-200 dark:border-slate-700">
                 <div className="flex items-center space-x-2 text-xs text-gray-400">
                   <Clock className="w-3 h-3" />
                   <span>Last contact: {customer.lastContact}</span>
@@ -298,20 +298,20 @@ const Customers = () => {
 
         {/* Empty State */}
         {filteredCustomers.length === 0 && (
-          <div className="bg-slate-800 border border-slate-700 rounded-xl p-12 text-center">
-            <div className="w-16 h-16 bg-slate-700 rounded-full flex items-center justify-center mx-auto mb-4">
+          <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl p-12 text-center shadow-sm dark:shadow-none">
+            <div className="w-16 h-16 bg-gray-100 dark:bg-slate-700 rounded-full flex items-center justify-center mx-auto mb-4">
               <Search className="w-8 h-8 text-gray-400" />
             </div>
-            <h3 className="text-white text-lg font-semibold mb-2">No customers found</h3>
-            <p className="text-gray-400">Try adjusting your search or filter criteria</p>
+            <h3 className="text-slate-900 dark:text-white text-lg font-semibold mb-2">No customers found</h3>
+            <p className="text-gray-600 dark:text-gray-400">Try adjusting your search or filter criteria</p>
           </div>
         )}
 
         {/* Results Count */}
         <div className="mt-6 text-center">
-          <p className="text-gray-400 text-sm">
-            Showing <span className="text-white font-semibold">{filteredCustomers.length}</span> of{' '}
-            <span className="text-white font-semibold">{customers.length}</span> customers
+          <p className="text-gray-600 dark:text-gray-400 text-sm">
+            Showing <span className="text-slate-900 dark:text-white font-semibold">{filteredCustomers.length}</span> of{' '}
+            <span className="text-slate-900 dark:text-white font-semibold">{customers.length}</span> customers
           </p>
         </div>
       </div>
