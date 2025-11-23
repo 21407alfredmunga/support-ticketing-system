@@ -1,0 +1,195 @@
+╔═══════════════════════════════════════════════════════════════╗
+║     SUPPORT TICKETING SYSTEM - QUICK REFERENCE CARD          ║
+╚═══════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────┐
+│ 🚀 QUICK START                                              │
+└─────────────────────────────────────────────────────────────┘
+
+  Automated (Linux/Mac):
+    ./start.sh
+
+  Manual:
+    Terminal 1: python app.py
+    Terminal 2: npm start
+
+┌─────────────────────────────────────────────────────────────┐
+│ 📋 FIRST TIME SETUP                                         │
+└─────────────────────────────────────────────────────────────┘
+
+  Backend:
+    python3 -m venv venv
+    source venv/bin/activate
+    pip install -r requirements.txt
+
+  Frontend:
+    npm install
+
+┌─────────────────────────────────────────────────────────────┐
+│ 🌐 URLS                                                     │
+└─────────────────────────────────────────────────────────────┘
+
+  Frontend:  http://localhost:3000
+  Backend:   http://127.0.0.1:5000
+  API Docs:  http://127.0.0.1:5000/
+
+┌─────────────────────────────────────────────────────────────┐
+│ 🛣️  ROUTES                                                  │
+└─────────────────────────────────────────────────────────────┘
+
+  /                → Dashboard
+  /tickets         → Tickets List (main view)
+  /create-ticket   → Create New Ticket Form
+  /customers       → Customers (placeholder)
+  /reports         → Reports (placeholder)
+  /settings        → Settings (placeholder)
+
+┌─────────────────────────────────────────────────────────────┐
+│ 🔌 API ENDPOINTS                                            │
+└─────────────────────────────────────────────────────────────┘
+
+  GET  /api/tickets      → Fetch all tickets
+  POST /api/tickets      → Create new ticket
+
+  Test with curl:
+    curl http://127.0.0.1:5000/api/tickets
+
+┌─────────────────────────────────────────────────────────────┐
+│ 📁 KEY FILES                                                │
+└─────────────────────────────────────────────────────────────┘
+
+  Backend:
+    app.py                     - Flask server
+
+  Frontend:
+    src/App.js                 - Main app + routing
+    src/components/Sidebar.js  - Navigation
+    src/pages/TicketList.js    - Tickets dashboard
+    src/pages/CreateTicket.js  - Create form
+
+  Config:
+    tailwind.config.js         - Tailwind setup
+    package.json               - Dependencies + proxy
+
+  Docs:
+    README.md                  - Full documentation
+    SETUP.md                   - Setup guide
+    PROJECT_SUMMARY.md         - Implementation details
+
+┌─────────────────────────────────────────────────────────────┐
+│ 🎨 COLOR PALETTE                                            │
+└─────────────────────────────────────────────────────────────┘
+
+  Background:     bg-slate-900   (#0f172a)
+  Cards:          bg-slate-800   (#1e293b)
+  Borders:        border-slate-700
+  Primary Blue:   bg-blue-600    (#2563eb)
+  
+  Status Colors:
+    Open:         text-green-500  (Green)
+    Pending:      text-orange-500 (Orange)
+    Closed:       text-gray-400   (Gray)
+  
+  Priority Colors:
+    High:         text-red-500    (Red)
+    Medium:       text-yellow-500 (Yellow)
+    Low:          text-green-500  (Green)
+
+┌─────────────────────────────────────────────────────────────┐
+│ 📦 TECH STACK                                               │
+└─────────────────────────────────────────────────────────────┘
+
+  Frontend:
+    - React 19.2.0 (Create React App)
+    - Tailwind CSS 4.1.17
+    - React Router DOM 7.9.6
+    - Lucide React 0.554.0
+    - Axios 1.13.2
+
+  Backend:
+    - Flask (Python)
+    - Flask-CORS
+
+┌─────────────────────────────────────────────────────────────┐
+│ 🔧 COMMON COMMANDS                                          │
+└─────────────────────────────────────────────────────────────┘
+
+  Install dependencies:
+    npm install
+    pip install -r requirements.txt
+
+  Start servers:
+    python app.py               (Flask)
+    npm start                   (React)
+
+  Build for production:
+    npm run build
+
+  Run tests:
+    npm test
+
+  Clear cache:
+    rm -rf node_modules/.cache
+
+┌─────────────────────────────────────────────────────────────┐
+│ 🐛 TROUBLESHOOTING                                          │
+└─────────────────────────────────────────────────────────────┘
+
+  CORS errors:
+    - Check Flask is on :5000
+    - Check React is on :3000
+    - Verify flask-cors installed
+
+  Tailwind not working:
+    - Restart React server
+    - Clear cache: rm -rf node_modules/.cache
+
+  Port in use:
+    React: PORT=3001 npm start
+    Flask: Edit port in app.py
+
+  Missing dependencies:
+    npm install
+    pip install -r requirements.txt
+
+┌─────────────────────────────────────────────────────────────┐
+│ ✅ FEATURES CHECKLIST                                       │
+└─────────────────────────────────────────────────────────────┘
+
+  ✓ Dark mode UI (Slate-900 palette)
+  ✓ Sidebar navigation with icons
+  ✓ Dashboard with stats cards
+  ✓ Tickets list with search & filters
+  ✓ Status badges (Open/Pending/Closed)
+  ✓ Priority colors (High/Medium/Low)
+  ✓ Create ticket form
+  ✓ File upload (drag-and-drop)
+  ✓ Flask REST API
+  ✓ CORS enabled
+  ✓ Tailwind CSS configured
+  ✓ React Router setup
+  ✓ Responsive design
+
+┌─────────────────────────────────────────────────────────────┐
+│ 📚 DOCUMENTATION                                            │
+└─────────────────────────────────────────────────────────────┘
+
+  README.md          - Complete project documentation
+  SETUP.md           - Detailed setup instructions
+  PROJECT_SUMMARY.md - Implementation summary
+  THIS_FILE          - Quick reference card
+
+┌─────────────────────────────────────────────────────────────┐
+│ 💡 TIPS                                                     │
+└─────────────────────────────────────────────────────────────┘
+
+  - Always activate venv before running Flask
+  - React auto-reloads on file changes
+  - Flask auto-reloads in debug mode
+  - Check Flask console for API logs
+  - Use browser DevTools for debugging
+  - Proxy in package.json handles CORS
+
+╔═══════════════════════════════════════════════════════════════╗
+║  For detailed information, see README.md and SETUP.md        ║
+╚═══════════════════════════════════════════════════════════════╝
